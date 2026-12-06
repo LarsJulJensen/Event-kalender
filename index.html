@@ -1,52 +1,40 @@
 <!DOCTYPE html>
 <html lang="da">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>De Glade Galleres Eventkalender 2026</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>De Glade Galleres Eventkalender 2027</title>
 
 <style>
 
-:root{
-    --gold:#d7b56d;
-    --wood:#8a5a2b;
-    --wood-dark:#5b3613;
-}
-
 *{
+    box-sizing:border-box;
     margin:0;
     padding:0;
-    box-sizing:border-box;
 }
 
 body{
     background:#f4f0e8;
-    font-family:'Segoe UI',sans-serif;
-    padding:10px;
-}
-
-h1{
-    text-align:center;
-    color:#62411c;
-    margin:15px 0;
-    font-size:clamp(1.5rem,4vw,3rem);
+    font-family:Segoe UI,Arial,sans-serif;
+    overflow-x:hidden;
 }
 
 .calendar-wrapper{
-    max-width:1200px;
+    max-width:1400px;
     margin:auto;
+    padding:10px;
 }
 
 .calendar{
     position:relative;
-    width:100%;
 }
 
 .calendar img{
     width:100%;
     display:block;
     border-radius:18px;
-    box-shadow:0 15px 40px rgba(0,0,0,.25);
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
 }
 
 .door{
@@ -55,26 +43,24 @@ h1{
 }
 
 .door-inner{
-    position:relative;
     width:100%;
     height:100%;
+    position:relative;
     transform-style:preserve-3d;
-    transition:transform .9s ease;
-}
-
-.door-inner{
     transform-origin:left center;
+    transition:transform .9s ease;
 }
 
 .door.open .door-inner{
     transform:rotateY(-165deg);
 }
+
 .front,
 .back{
     position:absolute;
     inset:0;
+    border-radius:12px;
     backface-visibility:hidden;
-    border-radius:8px;
 }
 
 .front{
@@ -85,101 +71,105 @@ h1{
             #8a5322
         );
 
-    border:4px solid #5a3413;
-
-    border-radius:12px;
+    border:3px solid #5a3413;
 
     color:#fff8dc;
 
-    font-weight:700;
-
-    box-shadow:
-        inset 0 2px 10px rgba(255,255,255,.2),
-        inset 0 -4px 12px rgba(0,0,0,.25),
-        0 8px 15px rgba(0,0,0,.3);
-
     display:flex;
     align-items:center;
     justify-content:center;
 
+    font-weight:700;
+    text-align:center;
+    padding:6px;
+
     text-shadow:
-        1px 1px 2px black;
+        1px 1px 2px #000;
+
+    box-shadow:
+        inset 0 2px 8px rgba(255,255,255,.2),
+        inset 0 -4px 10px rgba(0,0,0,.3),
+        0 5px 15px rgba(0,0,0,.25);
 }
+
 .front::before{
     content:'';
     position:absolute;
-    left:8px;
+    left:6px;
     top:0;
-    width:6px;
-    height:100%;
-    background:#58310f;
+    bottom:0;
+    width:5px;
+    background:#4f2e10;
 }
 
 .back{
-    background:
-      rgba(255,248,220,.95);
-
     transform:rotateY(180deg);
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    font-size:clamp(14px,2vw,24px);
-    font-weight:700;
-    text-align:center;
-
-    padding:15px;
-
-    border:2px solid #caa356;
+    background:rgba(255,248,220,.95);
 }
 
 .locked{
     filter:grayscale(.6);
 }
 
-.locked .front{
-    opacity:.85;
-}
-
 .modal{
     display:none;
     position:fixed;
     inset:0;
-    background:rgba(0,0,0,.6);
-    z-index:1000;
+    background:rgba(0,0,0,.65);
     justify-content:center;
     align-items:center;
-    padding:20px;
+    z-index:5000;
 }
 
 .modal-content{
-    background:#fff8dc;
+    background:
+        linear-gradient(
+            to bottom,
+            #fff8d5,
+            #f2ddb1
+        );
+
+    width:min(90vw,500px);
+
     border-radius:20px;
-    max-width:500px;
-    width:100%;
+
     padding:30px;
+
     text-align:center;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.3);
 }
 
 .modal-content h2{
-    margin-bottom:15px;
+    color:#5a3715;
+    margin-bottom:20px;
 }
 
-.close{
-    margin-top:20px;
-    padding:10px 20px;
+.close-btn{
     border:none;
-    background:#80522b;
+    background:#71451d;
     color:white;
-    border-radius:8px;
+    padding:12px 20px;
+    border-radius:10px;
     cursor:pointer;
 }
 
-@media (max-width:768px){
+.particle{
+    position:fixed;
+    pointer-events:none;
+    z-index:9999;
+}
+
+@media(max-width:768px){
 
     .door{
-        font-size:12px;
+        width:16% !important;
+        height:13% !important;
+    }
+
+    .front{
+        font-size:10px;
     }
 
 }
@@ -189,67 +179,103 @@ h1{
 
 <body>
 
-<h1>De Glade Galleres Eventkalender 2026</h1>
-
 <div class="calendar-wrapper">
 
-    <div class="calendar">
+<div class="calendar">
 
-        <!-- Dit AI-genererede panorama -->
-        <img src="Eventkalender.png" alt="Gallisk kalender">
+<img src="Eventkalender.png" alt="Eventkalender">
 
-<!-- FEBRUAR - Hyttedør -->
 <div class="door"
-     style="top:37%;left:23%;width:11%;height:13%;transform:translate(-50%,-50%);"
-     data-date="2027-02-01"
-     data-effect="snow"
-     data-title="Middagsinvitation til Shakshuka.">
+style="top:37%;left:23%;width:11%;height:13%;transform:translate(-50%,-50%);"
+data-date="2027-02-01"
+data-effect="snow"
+data-title="Middagsinvitation til Shakshuka.">
 
-<!-- APRIL - Under blommetræ -->
-<div class="door"
-     style="top:40%;left:49%;width:11%;height:13%;transform:translate(-50%,-50%);"
-     data-date="2027-04-01"
-     data-effect="flowers"
-     data-title="Kaffe &amp; kage.">
-
-<!-- JUNI - Picnickurv/vandresti -->
-<div class="door"
-     style="top:42%;left:80%;width:11%;height:13%;transform:translate(-50%,-50%);"
-     data-date="2027-06-01"
-     data-effect="butterflies"
-     data-title="En tur ud i det blå.">
-
-<!-- AUGUST - Strandhytte -->
-<div class="door"
-     style="top:87%;left:16%;width:11%;height:13%;transform:translate(-50%,-50%);"
-     data-date="2027-08-01"
-     data-effect="confetti"
-     data-title="Sol &amp; drinks.">
-
-<!-- OKTOBER - Vintønde -->
-<div class="door"
-     style="top:87%;left:50%;width:11%;height:13%;transform:translate(-50%,-50%);"
-     data-date="2027-10-01"
-     data-effect="leaves"
-     data-title="Ost &amp; rødvin.">
-
-<!-- DECEMBER - Julekugle -->
-<div class="door"
-     style="top:86%;left:81%;width:11%;height:13%;transform:translate(-50%,-50%);"
-     data-date="2027-12-01"
-     data-effect="christmas"
-     data-title="Juleknas.">
-
-    </div>
+<div class="door-inner">
+<div class="front">1. februar 2027</div>
+<div class="back"></div>
+</div>
 </div>
 
-<div class="modal" id="modal">
-    <div class="modal-content">
-        <h2 id="modalTitle"></h2>
-        <button class="close" onclick="closeModal()">
-            Luk
-        </button>
-    </div>
+<div class="door"
+style="top:40%;left:49%;width:11%;height:13%;transform:translate(-50%,-50%);"
+data-date="2027-04-01"
+data-effect="flowers"
+data-title="Kaffe &amp; kage.">
+
+<div class="door-inner">
+<div class="front">1. april 2027</div>
+<div class="back"></div>
+</div>
+</div>
+
+<div class="door"
+style="top:42%;left:80%;width:11%;height:13%;transform:translate(-50%,-50%);"
+data-date="2027-06-01"
+data-effect="butterflies"
+data-title="En tur ud i det blå.">
+
+<div class="door-inner">
+<div class="front">1. juni 2027</div>
+<div class="back"></div>
+</div>
+</div>
+
+<div class="door"
+style="top:87%;left:16%;width:11%;height:13%;transform:translate(-50%,-50%);"
+data-date="2027-08-01"
+data-effect="confetti"
+data-title="Sol &amp; drinks.">
+
+<div class="door-inner">
+<div class="front">1. august 2027</div>
+<div class="back"></div>
+</div>
+</div>
+
+<div class="door"
+style="top:87%;left:50%;width:11%;height:13%;transform:translate(-50%,-50%);"
+data-date="2027-10-01"
+data-effect="leaves"
+data-title="Ost &amp; rødvin.">
+
+<div class="door-inner">
+<div class="front">1. oktober 2027</div>
+<div class="back"></div>
+</div>
+</div>
+
+<div class="door"
+style="top:86%;left:81%;width:11%;height:13%;transform:translate(-50%,-50%);"
+data-date="2027-12-01"
+data-effect="christmas"
+data-title="Juleknas.">
+
+<div class="door-inner">
+<div class="front">1. december 2027</div>
+<div class="back"></div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div id="modal" class="modal">
+
+<div class="modal-content">
+
+<h2 id="modalTitle"></h2>
+
+<button class="close-btn"
+onclick="closeModal()">
+
+Luk
+
+</button>
+
+</div>
+
 </div>
 
 <script>
@@ -259,98 +285,52 @@ today.setHours(0,0,0,0);
 
 document.querySelectorAll('.door').forEach(door=>{
 
-    let openDate = new Date(door.dataset.date);
+    const openDate =
+        new Date(door.dataset.date);
 
-    if(today < openDate)
-        door.classList.add('locked');
-
-door.addEventListener('click',()=>{
-
-    if(today < openDate){
-
-        alert(
-            'Denne låge kan først åbnes den ' +
-            openDate.toLocaleDateString('da-DK')
-        );
-
-        return;
-    }
-
-    // Åbn lågen
-    door.classList.add('open');
-
-    // Husk at lågen er åbnet
     const storageKey =
-        'gallerkalender-' +
+        'galler-' +
         door.dataset.date;
 
-    localStorage.setItem(
-        storageKey,
-        'opened'
-    );
-
-    // Afspil sæson-effekt
-    const effect =
-        door.dataset.effect;
-
-    switch(effect){
-
-        case 'snow':
-            createSnow();
-            break;
-
-        case 'flowers':
-            createFlowers();
-            break;
-
-        case 'butterflies':
-            createButterflies();
-            break;
-
-        case 'confetti':
-            confetti();
-            break;
-
-        case 'leaves':
-            createLeaves();
-            break;
-
-        case 'christmas':
-            createSnow();
-
-            setTimeout(
-                confetti,
-                500
-            );
-
-            break;
+    if(localStorage.getItem(storageKey)){
+        door.classList.add('open');
     }
 
-    // Vis invitationen
-    setTimeout(()=>{
+    if(today < openDate){
+        door.classList.add('locked');
+    }
 
-        document.getElementById(
-            'modalTitle'
-        ).innerHTML =
-            door.dataset.title;
+    door.addEventListener('click',()=>{
 
-        document.getElementById(
-            'modal'
-        ).style.display =
-            'flex';
+        if(today < openDate){
 
-    },450);
+            alert(
+                'Denne låge kan først åbnes den ' +
+                openDate.toLocaleDateString('da-DK')
+            );
 
-});
-        door.classList.toggle('open');
+            return;
+        }
+
+        door.classList.add('open');
+
+        localStorage.setItem(
+            storageKey,
+            'opened'
+        );
+
+        runEffect(
+            door.dataset.effect
+        );
 
         setTimeout(()=>{
 
-            document.getElementById('modalTitle').innerHTML =
+            document.getElementById('modalTitle')
+                .innerHTML =
                 door.dataset.title;
 
-            document.getElementById('modal').style.display =
-                'flex';
+            document.getElementById('modal')
+                .style.display='flex';
 
         },450);
 
@@ -359,119 +339,97 @@ door.addEventListener('click',()=>{
 });
 
 function closeModal(){
-    document.getElementById('modal').style.display='none';
+
+    document.getElementById('modal')
+        .style.display='none';
+
 }
 
-function createSnow() {
+function runEffect(effect){
 
-    for(let i = 0; i < 40; i++) {
+    switch(effect){
 
-        const snow = document.createElement('div');
+        case 'snow':
+            createParticle('❄️',40,8000);
+            break;
 
-        snow.className = 'particle';
-        snow.innerHTML = '❄️';
+        case 'flowers':
+            createParticle('🌸',30,6000);
+            break;
 
-        snow.style.position = 'fixed';
-        snow.style.left = Math.random() * 100 + 'vw';
-        snow.style.top = '-20px';
-        snow.style.fontSize = (10 + Math.random() * 20) + 'px';
+        case 'butterflies':
+            createParticle('🦋',12,5000,true);
+            break;
 
-        document.body.appendChild(snow);
+        case 'confetti':
+            createConfetti();
+            break;
 
-        snow.animate([
-            { transform:'translateY(0)' },
-            { transform:'translateY(110vh)' }
+        case 'leaves':
+            createParticle('🍂',40,7000);
+            break;
 
-        ], {
-            duration: 4000 + Math.random() * 5000
+        case 'christmas':
+            createParticle('❄️',40,8000);
+            setTimeout(createConfetti,500);
+            break;
+    }
+
+}
+
+function createParticle(symbol,count,time,butterfly=false){
+
+    for(let i=0;i<count;i++){
+
+        const el =
+            document.createElement('div');
+
+        el.className='particle';
+
+        el.innerHTML=symbol;
+
+        el.style.left =
+            Math.random()*100+'vw';
+
+        el.style.top='-20px';
+
+        el.style.fontSize =
+            (18+Math.random()*15)+'px';
+
+        document.body.appendChild(el);
+
+        const x =
+            butterfly
+            ? (Math.random()*300)-150
+            : (Math.random()*80)-40;
+
+        el.animate([
+
+            {
+                transform:'translate(0,0)'
+            },
+
+            {
+                transform:
+                `translate(${x}px,110vh)`
+            }
+
+        ],{
+
+            duration:time
+
         });
 
-        setTimeout(() => snow.remove(), 9000);
+        setTimeout(
+            ()=>el.remove(),
+            time
+        );
+
     }
+
 }
 
-function createFlowers() {
-
-    for(let i = 0; i < 30; i++) {
-
-        const leaf = document.createElement('div');
-
-        leaf.className = 'particle';
-        leaf.innerHTML = '🌸';
-
-        leaf.style.position = 'fixed';
-        leaf.style.left = Math.random() * 100 + 'vw';
-        leaf.style.top = '-20px';
-
-        document.body.appendChild(leaf);
-
-        leaf.animate([
-            { transform:'translateY(0) rotate(0deg)' },
-            { transform:'translateY(100vh) rotate(540deg)' }
-
-        ], {
-            duration: 6000
-        });
-
-        setTimeout(() => leaf.remove(), 6000);
-    }
-}
-
-function createButterflies() {
-
-    for(let i = 0; i < 12; i++) {
-
-        const b = document.createElement('div');
-
-        b.className = 'particle';
-        b.innerHTML = '🦋';
-
-        b.style.position = 'fixed';
-        b.style.left = Math.random() * 100 + 'vw';
-        b.style.top = Math.random() * 50 + 'vh';
-        b.style.fontSize = '24px';
-
-        document.body.appendChild(b);
-
-        b.animate([
-            { transform:'translate(0,0)' },
-            { transform:'translate(150px,-100px)' }
-
-        ], {
-            duration: 5000
-        });
-
-        setTimeout(() => b.remove(), 5000);
-    }
-}
-
-function createLeaves() {
-
-    for(let i = 0; i < 40; i++) {
-
-        const leaf = document.createElement('div');
-
-        leaf.className = 'particle';
-        leaf.innerHTML = '🍂';
-
-        leaf.style.position = 'fixed';
-        leaf.style.left = Math.random() * 100 + 'vw';
-
-        document.body.appendChild(leaf);
-
-        leaf.animate([
-            { transform:'translateY(-30px) rotate(0deg)' },
-            { transform:'translateY(110vh) rotate(720deg)' }
-
-        ], {
-            duration: 7000
-        });
-
-        setTimeout(() => leaf.remove(), 7000);
-    }
-}
-
-function confetti() {
+function createConfetti(){
 
     const colors = [
         '#E63946',
@@ -481,37 +439,57 @@ function confetti() {
         '#EF476F'
     ];
 
-    for(let i = 0; i < 60; i++) {
+    for(let i=0;i<60;i++){
 
-        const c = document.createElement('div');
+        const el =
+            document.createElement('div');
 
-        c.style.position = 'fixed';
-        c.style.width = '8px';
-        c.style.height = '12px';
+        el.className='particle';
 
-        c.style.background =
-            colors[Math.floor(Math.random()*colors.length)];
+        el.style.width='8px';
+        el.style.height='12px';
 
-        c.style.left =
-            Math.random() * 100 + 'vw';
+        el.style.background =
+            colors[
+                Math.floor(
+                    Math.random()*
+                    colors.length
+                )
+            ];
 
-        c.style.top = '-10px';
+        el.style.left =
+            Math.random()*100+'vw';
 
-        document.body.appendChild(c);
+        el.style.top='-10px';
 
-        c.animate([
-            { transform:'translateY(0)' },
-            { transform:`translateY(${window.innerHeight}px)` }
+        document.body.appendChild(el);
 
-        ], {
-            duration: 5000
+        el.animate([
+
+            {
+                transform:'translateY(0)'
+            },
+
+            {
+                transform:
+                `translateY(${window.innerHeight}px)`
+            }
+
+        ],{
+
+            duration:5000
+
         });
 
-        setTimeout(() => c.remove(), 5000);
+        setTimeout(
+            ()=>el.remove(),
+            5000
+        );
     }
+
 }
 
-
 </script>
+
 </body>
 </html>
