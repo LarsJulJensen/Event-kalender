@@ -198,77 +198,47 @@ h1{
         <!-- Dit AI-genererede panorama -->
         <img src="Eventkalender.png" alt="Gallisk kalender">
 
-        <!-- FEBRUAR -->
-        <div class="door"
-             style="top:34%;left:12%;width:12%;height:14%;"
-             data-date="2026-02-01"
-             data-title="Middagsinvitation til Shakshuka.">
+<!-- FEBRUAR - Hyttedør -->
+<div class="door"
+     style="top:37%;left:23%;width:11%;height:13%;transform:translate(-50%,-50%);"
+     data-date="2027-02-01"
+     data-effect="snow"
+     data-title="Middagsinvitation til Shakshuka.">
 
-            <div class="door-inner">
-                <div class="front">1. februar 2026</div>
-                <div class="back"></div>
-            </div>
-        </div>
+<!-- APRIL - Under blommetræ -->
+<div class="door"
+     style="top:40%;left:49%;width:11%;height:13%;transform:translate(-50%,-50%);"
+     data-date="2027-04-01"
+     data-effect="flowers"
+     data-title="Kaffe &amp; kage.">
 
-        <!-- APRIL -->
-        <div class="door"
-             style="top:38%;left:44%;width:12%;height:14%;"
-             data-date="2026-04-01"
-             data-title="Kaffe &amp; kage.">
+<!-- JUNI - Picnickurv/vandresti -->
+<div class="door"
+     style="top:42%;left:80%;width:11%;height:13%;transform:translate(-50%,-50%);"
+     data-date="2027-06-01"
+     data-effect="butterflies"
+     data-title="En tur ud i det blå.">
 
-            <div class="door-inner">
-                <div class="front">1. april 2026</div>
-                <div class="back"></div>
-            </div>
-        </div>
+<!-- AUGUST - Strandhytte -->
+<div class="door"
+     style="top:87%;left:16%;width:11%;height:13%;transform:translate(-50%,-50%);"
+     data-date="2027-08-01"
+     data-effect="confetti"
+     data-title="Sol &amp; drinks.">
 
-        <!-- JUNI -->
-        <div class="door"
-             style="top:40%;left:76%;width:12%;height:14%;"
-             data-date="2026-06-01"
-             data-title="En tur ud i det blå.">
+<!-- OKTOBER - Vintønde -->
+<div class="door"
+     style="top:87%;left:50%;width:11%;height:13%;transform:translate(-50%,-50%);"
+     data-date="2027-10-01"
+     data-effect="leaves"
+     data-title="Ost &amp; rødvin.">
 
-            <div class="door-inner">
-                <div class="front">1. juni 2026</div>
-                <div class="back"></div>
-            </div>
-        </div>
-
-        <!-- AUGUST -->
-        <div class="door"
-             style="top:74%;left:14%;width:12%;height:14%;"
-             data-date="2026-08-01"
-             data-title="Sol &amp; drinks.">
-
-            <div class="door-inner">
-                <div class="front">1. august 2026</div>
-                <div class="back"></div>
-            </div>
-        </div>
-
-        <!-- OKTOBER -->
-        <div class="door"
-             style="top:74%;left:46%;width:12%;height:14%;"
-             data-date="2026-10-01"
-             data-title="Ost &amp; rødvin.">
-
-            <div class="door-inner">
-                <div class="front">1. oktober 2026</div>
-                <div class="back"></div>
-            </div>
-        </div>
-
-        <!-- DECEMBER -->
-        <div class="door"
-             style="top:74%;left:77%;width:12%;height:14%;"
-             data-date="2026-12-01"
-             data-title="Juleknas.">
-
-            <div class="door-inner">
-                <div class="front">1. december 2026</div>
-                <div class="back"></div>
-            </div>
-        </div>
+<!-- DECEMBER - Julekugle -->
+<div class="door"
+     style="top:86%;left:81%;width:11%;height:13%;transform:translate(-50%,-50%);"
+     data-date="2027-12-01"
+     data-effect="christmas"
+     data-title="Juleknas.">
 
     </div>
 </div>
@@ -294,18 +264,84 @@ document.querySelectorAll('.door').forEach(door=>{
     if(today < openDate)
         door.classList.add('locked');
 
-    door.addEventListener('click',()=>{
+door.addEventListener('click',()=>{
 
-        if(today < openDate){
+    if(today < openDate){
 
-            alert(
-              'Denne låge kan først åbnes den ' +
-              openDate.toLocaleDateString('da-DK')
+        alert(
+            'Denne låge kan først åbnes den ' +
+            openDate.toLocaleDateString('da-DK')
+        );
+
+        return;
+    }
+
+    // Åbn lågen
+    door.classList.add('open');
+
+    // Husk at lågen er åbnet
+    const storageKey =
+        'gallerkalender-' +
+        door.dataset.date;
+
+    localStorage.setItem(
+        storageKey,
+        'opened'
+    );
+
+    // Afspil sæson-effekt
+    const effect =
+        door.dataset.effect;
+
+    switch(effect){
+
+        case 'snow':
+            createSnow();
+            break;
+
+        case 'flowers':
+            createFlowers();
+            break;
+
+        case 'butterflies':
+            createButterflies();
+            break;
+
+        case 'confetti':
+            confetti();
+            break;
+
+        case 'leaves':
+            createLeaves();
+            break;
+
+        case 'christmas':
+            createSnow();
+
+            setTimeout(
+                confetti,
+                500
             );
 
-            return;
-        }
+            break;
+    }
 
+    // Vis invitationen
+    setTimeout(()=>{
+
+        document.getElementById(
+            'modalTitle'
+        ).innerHTML =
+            door.dataset.title;
+
+        document.getElementById(
+            'modal'
+        ).style.display =
+            'flex';
+
+    },450);
+
+});
         door.classList.toggle('open');
 
         setTimeout(()=>{
@@ -326,7 +362,156 @@ function closeModal(){
     document.getElementById('modal').style.display='none';
 }
 
-</script>
+function createSnow() {
 
+    for(let i = 0; i < 40; i++) {
+
+        const snow = document.createElement('div');
+
+        snow.className = 'particle';
+        snow.innerHTML = '❄️';
+
+        snow.style.position = 'fixed';
+        snow.style.left = Math.random() * 100 + 'vw';
+        snow.style.top = '-20px';
+        snow.style.fontSize = (10 + Math.random() * 20) + 'px';
+
+        document.body.appendChild(snow);
+
+        snow.animate([
+            { transform:'translateY(0)' },
+            { transform:'translateY(110vh)' }
+
+        ], {
+            duration: 4000 + Math.random() * 5000
+        });
+
+        setTimeout(() => snow.remove(), 9000);
+    }
+}
+
+function createFlowers() {
+
+    for(let i = 0; i < 30; i++) {
+
+        const leaf = document.createElement('div');
+
+        leaf.className = 'particle';
+        leaf.innerHTML = '🌸';
+
+        leaf.style.position = 'fixed';
+        leaf.style.left = Math.random() * 100 + 'vw';
+        leaf.style.top = '-20px';
+
+        document.body.appendChild(leaf);
+
+        leaf.animate([
+            { transform:'translateY(0) rotate(0deg)' },
+            { transform:'translateY(100vh) rotate(540deg)' }
+
+        ], {
+            duration: 6000
+        });
+
+        setTimeout(() => leaf.remove(), 6000);
+    }
+}
+
+function createButterflies() {
+
+    for(let i = 0; i < 12; i++) {
+
+        const b = document.createElement('div');
+
+        b.className = 'particle';
+        b.innerHTML = '🦋';
+
+        b.style.position = 'fixed';
+        b.style.left = Math.random() * 100 + 'vw';
+        b.style.top = Math.random() * 50 + 'vh';
+        b.style.fontSize = '24px';
+
+        document.body.appendChild(b);
+
+        b.animate([
+            { transform:'translate(0,0)' },
+            { transform:'translate(150px,-100px)' }
+
+        ], {
+            duration: 5000
+        });
+
+        setTimeout(() => b.remove(), 5000);
+    }
+}
+
+function createLeaves() {
+
+    for(let i = 0; i < 40; i++) {
+
+        const leaf = document.createElement('div');
+
+        leaf.className = 'particle';
+        leaf.innerHTML = '🍂';
+
+        leaf.style.position = 'fixed';
+        leaf.style.left = Math.random() * 100 + 'vw';
+
+        document.body.appendChild(leaf);
+
+        leaf.animate([
+            { transform:'translateY(-30px) rotate(0deg)' },
+            { transform:'translateY(110vh) rotate(720deg)' }
+
+        ], {
+            duration: 7000
+        });
+
+        setTimeout(() => leaf.remove(), 7000);
+    }
+}
+
+function confetti() {
+
+    const colors = [
+        '#E63946',
+        '#F1C40F',
+        '#06D6A0',
+        '#118AB2',
+        '#EF476F'
+    ];
+
+    for(let i = 0; i < 60; i++) {
+
+        const c = document.createElement('div');
+
+        c.style.position = 'fixed';
+        c.style.width = '8px';
+        c.style.height = '12px';
+
+        c.style.background =
+            colors[Math.floor(Math.random()*colors.length)];
+
+        c.style.left =
+            Math.random() * 100 + 'vw';
+
+        c.style.top = '-10px';
+
+        document.body.appendChild(c);
+
+        c.animate([
+            { transform:'translateY(0)' },
+            { transform:`translateY(${window.innerHeight}px)` }
+
+        ], {
+            duration: 5000
+        });
+
+        setTimeout(() => c.remove(), 5000);
+    }
+}
+
+
+</script>
 </body>
 </html>
