@@ -502,7 +502,7 @@ function runEffect(effect){
             break;
 
         case 'confetti':
-            createConfettiStream();
+            createParticleStream('☀️',35,9000);
             break;
 
         case 'leaves':
@@ -510,8 +510,7 @@ function runEffect(effect){
             break;
 
         case 'christmas':
-            createParticleStream('❄️',70,9000);
-            createConfettiStream();
+            createParticleStream('🎁',35,9000);
             break;
     }
 
