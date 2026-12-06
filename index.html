@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Glade Galleres Eventkalender 2027</title>
+
+<style>
+
+:root{
+    --gold:#d7b56d;
+    --wood:#8a5a2b;
+    --wood-dark:#5b3613;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f4f0e8;
+    font-family:'Segoe UI',sans-serif;
+    padding:10px;
+}
+
+h1{
+    text-align:center;
+    color:#62411c;
+    margin:15px 0;
+    font-size:clamp(1.5rem,4vw,3rem);
+}
+
+.calendar-wrapper{
+    max-width:1200px;
+    margin:auto;
+}
+
+.calendar{
+    position:relative;
+    width:100%;
+}
+
+.calendar img{
+    width:100%;
+    display:block;
+    border-radius:18px;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.door{
+    position:absolute;
+    perspective:1000px;
+}
+
+.door-inner{
+    position:relative;
+    width:100%;
+    height:100%;
+    transform-style:preserve-3d;
+    transition:transform .9s ease;
+}
+
+.door.open .door-inner{
+    transform:rotateY(-130deg);
+}
+
+.front,
+.back{
+    position:absolute;
+    inset:0;
+    backface-visibility:hidden;
+    border-radius:8px;
+}
+
+.front{
+    background:
+    linear-gradient(
+      135deg,
+      var(--gold),
+      #b98447
+    );
+
+    border:3px solid var(--wood-dark);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+    text-shadow:1px 1px 3px black;
+    font-weight:bold;
+    text-align:center;
+    padding:10px;
+
+    box-shadow:
+      inset 0 0 15px rgba(255,255,255,.35),
+      0 5px 15px rgba(0,0,0,.25);
+}
+
+.front::before{
+    content:'';
+    position:absolute;
+    left:8px;
+    top:0;
+    width:6px;
+    height:100%;
+    background:#58310f;
+}
+
+.back{
+    background:
+      rgba(255,248,220,.95);
+
+    transform:rotateY(180deg);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:clamp(14px,2vw,24px);
+    font-weight:700;
+    text-align:center;
+
+    padding:15px;
+
+    border:2px solid #caa356;
+}
+
+.locked{
+    filter:grayscale(.6);
+}
+
+.locked .front{
+    opacity:.85;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    z-index:1000;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.modal-content{
+    background:#fff8dc;
+    border-radius:20px;
+    max-width:500px;
+    width:100%;
+    padding:30px;
+    text-align:center;
+}
+
+.modal-content h2{
+    margin-bottom:15px;
+}
+
+.close{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    background:#80522b;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+@media (max-width:768px){
+
+    .door{
+        font-size:12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>De Glade Galleres Eventkalender 2027</h1>
+
+<div class="calendar-wrapper">
+
+    <div class="calendar">
+
+        <!-- Dit AI-genererede panorama -->
+        <img src="Eventkalender.png" alt="Gallisk kalender">
+
+        <!-- FEBRUAR -->
+        <div class="door"
+             style="top:34%;left:12%;width:12%;height:14%;"
+             data-date="2027-02-01"
+             data-title="Middagsinvitation til Shakshuka.">
+
+            <div class="door-inner">
+                <div class="front">1. februar 2027</div>
+                <div class="back"></div>
+            </div>
+        </div>
+
+        <!-- APRIL -->
+        <div class="door"
+             style="top:38%;left:44%;width:12%;height:14%;"
+             data-date="2027-04-01"
+             data-title="Kaffe &amp; kage.">
+
+            <div class="door-inner">
+                <div class="front">1. april 2027</div>
+                <div class="back"></div>
+            </div>
+        </div>
+
+        <!-- JUNI -->
+        <div class="door"
+             style="top:40%;left:76%;width:12%;height:14%;"
+             data-date="2027-06-01"
+             data-title="En tur ud i det blå.">
+
+            <div class="door-inner">
+                <div class="front">1. juni 2027</div>
+                <div class="back"></div>
+            </div>
+        </div>
+
+        <!-- AUGUST -->
+        <div class="door"
+             style="top:74%;left:14%;width:12%;height:14%;"
+             data-date="2027-08-01"
+             data-title="Sol &amp; drinks.">
+
+            <div class="door-inner">
+                <div class="front">1. august 2027</div>
+                <div class="back"></div>
+            </div>
+        </div>
+
+        <!-- OKTOBER -->
+        <div class="door"
+             style="top:74%;left:46%;width:12%;height:14%;"
+             data-date="2027-10-01"
+             data-title="Ost &amp; rødvin.">
+
+            <div class="door-inner">
+                <div class="front">1. oktober 2027</div>
+                <div class="back"></div>
+            </div>
+        </div>
+
+        <!-- DECEMBER -->
+        <div class="door"
+             style="top:74%;left:77%;width:12%;height:14%;"
+             data-date="2027-12-01"
+             data-title="Juleknas.">
+
+            <div class="door-inner">
+                <div class="front">1. december 2027</div>
+                <div class="back"></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h2 id="modalTitle"></h2>
+        <button class="close" onclick="closeModal()">
+            Luk
+        </button>
+    </div>
+</div>
+
+<script>
+
+const today = new Date();
+today.setHours(0,0,0,0);
+
+document.querySelectorAll('.door').forEach(door=>{
+
+    let openDate = new Date(door.dataset.date);
+
+    if(today < openDate)
+        door.classList.add('locked');
+
+    door.addEventListener('click',()=>{
+
+        if(today < openDate){
+
+            alert(
+              'Denne låge kan først åbnes den ' +
+              openDate.toLocaleDateString('da-DK')
+            );
+
+            return;
+        }
+
+        door.classList.toggle('open');
+
+        setTimeout(()=>{
+
+            document.getElementById('modalTitle').innerHTML =
+                door.dataset.title;
+
+            document.getElementById('modal').style.display =
+                'flex';
+
+        },450);
+
+    });
+
+});
+
+function closeModal(){
+    document.getElementById('modal').style.display='none';
+}
+
+</script>
+
+</body>
+</html>
