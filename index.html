@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>De Glade Galleres Eventkalender 2027</title>
+<title>De Glade Galleres Eventkalender 2026</title>
 
 <style>
 
@@ -62,10 +62,13 @@ h1{
     transition:transform .9s ease;
 }
 
-.door.open .door-inner{
-    transform:rotateY(-130deg);
+.door-inner{
+    transform-origin:left center;
 }
 
+.door.open .door-inner{
+    transform:rotateY(-165deg);
+}
 .front,
 .back{
     position:absolute;
@@ -76,29 +79,32 @@ h1{
 
 .front{
     background:
-    linear-gradient(
-      135deg,
-      var(--gold),
-      #b98447
-    );
+        linear-gradient(
+            180deg,
+            #b88040,
+            #8a5322
+        );
 
-    border:3px solid var(--wood-dark);
+    border:4px solid #5a3413;
+
+    border-radius:12px;
+
+    color:#fff8dc;
+
+    font-weight:700;
+
+    box-shadow:
+        inset 0 2px 10px rgba(255,255,255,.2),
+        inset 0 -4px 12px rgba(0,0,0,.25),
+        0 8px 15px rgba(0,0,0,.3);
 
     display:flex;
     align-items:center;
     justify-content:center;
 
-    color:white;
-    text-shadow:1px 1px 3px black;
-    font-weight:bold;
-    text-align:center;
-    padding:10px;
-
-    box-shadow:
-      inset 0 0 15px rgba(255,255,255,.35),
-      0 5px 15px rgba(0,0,0,.25);
+    text-shadow:
+        1px 1px 2px black;
 }
-
 .front::before{
     content:'';
     position:absolute;
@@ -183,7 +189,7 @@ h1{
 
 <body>
 
-<h1>De Glade Galleres Eventkalender 2027</h1>
+<h1>De Glade Galleres Eventkalender 2026</h1>
 
 <div class="calendar-wrapper">
 
@@ -195,11 +201,11 @@ h1{
         <!-- FEBRUAR -->
         <div class="door"
              style="top:34%;left:12%;width:12%;height:14%;"
-             data-date="2027-02-01"
+             data-date="2026-02-01"
              data-title="Middagsinvitation til Shakshuka.">
 
             <div class="door-inner">
-                <div class="front">1. februar 2027</div>
+                <div class="front">1. februar 2026</div>
                 <div class="back"></div>
             </div>
         </div>
@@ -207,11 +213,11 @@ h1{
         <!-- APRIL -->
         <div class="door"
              style="top:38%;left:44%;width:12%;height:14%;"
-             data-date="2027-04-01"
+             data-date="2026-04-01"
              data-title="Kaffe &amp; kage.">
 
             <div class="door-inner">
-                <div class="front">1. april 2027</div>
+                <div class="front">1. april 2026</div>
                 <div class="back"></div>
             </div>
         </div>
@@ -219,11 +225,11 @@ h1{
         <!-- JUNI -->
         <div class="door"
              style="top:40%;left:76%;width:12%;height:14%;"
-             data-date="2027-06-01"
+             data-date="2026-06-01"
              data-title="En tur ud i det blå.">
 
             <div class="door-inner">
-                <div class="front">1. juni 2027</div>
+                <div class="front">1. juni 2026</div>
                 <div class="back"></div>
             </div>
         </div>
@@ -231,11 +237,11 @@ h1{
         <!-- AUGUST -->
         <div class="door"
              style="top:74%;left:14%;width:12%;height:14%;"
-             data-date="2027-08-01"
+             data-date="2026-08-01"
              data-title="Sol &amp; drinks.">
 
             <div class="door-inner">
-                <div class="front">1. august 2027</div>
+                <div class="front">1. august 2026</div>
                 <div class="back"></div>
             </div>
         </div>
@@ -243,11 +249,11 @@ h1{
         <!-- OKTOBER -->
         <div class="door"
              style="top:74%;left:46%;width:12%;height:14%;"
-             data-date="2027-10-01"
+             data-date="2026-10-01"
              data-title="Ost &amp; rødvin.">
 
             <div class="door-inner">
-                <div class="front">1. oktober 2027</div>
+                <div class="front">1. oktober 2026</div>
                 <div class="back"></div>
             </div>
         </div>
@@ -255,11 +261,11 @@ h1{
         <!-- DECEMBER -->
         <div class="door"
              style="top:74%;left:77%;width:12%;height:14%;"
-             data-date="2027-12-01"
+             data-date="2026-12-01"
              data-title="Juleknas.">
 
             <div class="door-inner">
-                <div class="front">1. december 2027</div>
+                <div class="front">1. december 2026</div>
                 <div class="back"></div>
             </div>
         </div>
